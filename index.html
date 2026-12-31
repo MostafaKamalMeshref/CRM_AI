@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e60000">
+  <title>Vodafone AI Services</title>
+  <style>
+    :root {
+      --vodafone-red: #e60000;
+      --deep-red: #b90017;
+      --ink: #1b1222;
+      --cream: #fff8f4;
+      --coral: #ff6b52;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 78% 25%, rgba(255, 255, 255, 0.14), transparent 22rem),
+        linear-gradient(145deg, var(--vodafone-red) 0%, #c9001c 52%, #a60024 100%);
+    }
+
+    .shell {
+      min-height: 100vh;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .shell::before,
+    .shell::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .shell::before {
+      width: 38rem;
+      height: 38rem;
+      right: -18rem;
+      top: -18rem;
+    }
+
+    .shell::after {
+      width: 24rem;
+      height: 24rem;
+      left: -15rem;
+      bottom: -13rem;
+    }
+
+    .nav {
+      width: min(1180px, calc(100% - 48px));
+      height: 96px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -1.2px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 50%;
+      box-shadow: 0 8px 28px rgba(95, 0, 16, 0.18);
+    }
+
+    .brand-mark span {
+      width: 24px;
+      height: 24px;
+      display: block;
+      position: relative;
+    }
+
+    .brand-mark span::before,
+    .brand-mark span::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 22px;
+      left: 8px;
+      top: 0;
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .brand-mark span::before {
+      transform: rotate(-30deg);
+      transform-origin: bottom;
+    }
+
+    .brand-mark span::after {
+      transform: rotate(30deg);
+      transform-origin: bottom;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 650;
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-cta {
+      padding: 12px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.44);
+      border-radius: 999px;
+    }
+
+    .hero {
+      width: min(1180px, calc(100% - 48px));
+      min-height: calc(100vh - 96px);
+      margin: 0 auto;
+      padding: 54px 0 74px;
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 22px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ffd3bf;
+      box-shadow: 0 0 0 6px rgba(255, 211, 191, 0.14);
+    }
+
+    h1 {
+      max-width: 720px;
+      font-size: clamp(58px, 7vw, 92px);
+      line-height: 0.92;
+      letter-spacing: -0.065em;
+      font-weight: 800;
+    }
+
+    h1 em {
+      display: block;
+      color: #ffd8ca;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      letter-spacing: -0.045em;
+    }
+
+    .intro {
+      max-width: 570px;
+      margin-top: 28px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.65;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .button {
+      min-height: 56px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 0;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .button-primary {
+      color: var(--ink);
+      background: var(--white);
+      box-shadow: 0 16px 36px rgba(91, 0, 16, 0.22);
+    }
+
+    .button-secondary {
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .arrow {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #f1eceb;
+      font-size: 17px;
+    }
+
+    .visual {
+      min-height: 560px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .orb {
+      width: min(430px, 38vw);
+      aspect-ratio: 1;
+      position: relative;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 38% 32%, rgba(255, 255, 255, 0.98) 0 3%, rgba(255, 216, 202, 0.94) 4%, transparent 18%),
+        radial-gradient(circle at 68% 68%, rgba(255, 188, 162, 0.9), transparent 20%),
+        linear-gradient(145deg, #ffe1d5 0%, #ff9e80 48%, #f34f56 100%);
+      box-shadow:
+        inset -30px -24px 65px rgba(163, 0, 36, 0.24),
+        0 50px 80px rgba(99, 0, 24, 0.28);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .orb::before {
+      content: "";
+      position: absolute;
+      width: 72%;
+      height: 72%;
+      left: 14%;
+      top: 14%;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 18px rgba(255, 255, 255, 0.08),
+        0 0 0 38px rgba(255, 255, 255, 0.05);
+    }
+
+    .orb-core {
+      width: 94px;
+      height: 94px;
+      position: absolute;
+      left: calc(50% - 47px);
+      top: calc(50% - 47px);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 40px rgba(131, 0, 32, 0.22);
+      color: var(--white);
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    .orbit {
+      width: 110%;
+      height: 110%;
+      position: absolute;
+      left: -5%;
+      top: -5%;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 50%;
+      transform: rotate(-24deg) scaleY(0.62);
+    }
+
+    .orbit::before,
+    .orbit::after {
+      content: "";
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--white);
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.8);
+    }
+
+    .orbit::before {
+      left: 15%;
+      top: 12%;
+    }
+
+    .orbit::after {
+      right: 8%;
+      bottom: 18%;
+    }
+
+    .feature-card {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px 13px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: 18px;
+      background: rgba(133, 0, 25, 0.28);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 40px rgba(89, 0, 22, 0.16);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .feature-card b {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 15px;
+    }
+
+    .feature-card span {
+      color: rgba(255, 255, 255, 0.68);
+      font-weight: 600;
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--vodafone-red);
+      font-size: 18px;
+    }
+
+    .card-one {
+      left: -3%;
+      top: 19%;
+      animation: cardFloat 5.8s 0.4s ease-in-out infinite;
+    }
+
+    .card-two {
+      right: -4%;
+      bottom: 14%;
+      animation: cardFloat 6.2s ease-in-out infinite reverse;
+    }
+
+    .status-pill {
+      position: absolute;
+      right: 9%;
+      top: 13%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      color: #74102a;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(95, 0, 20, 0.14);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #27c58a;
+      box-shadow: 0 0 0 4px rgba(39, 197, 138, 0.14);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-14px) rotate(2deg); }
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        height: 82px;
+      }
+
+      .nav-links li:not(:last-child) {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        padding-top: 36px;
+        text-align: center;
+      }
+
+      h1,
+      .intro {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .eyebrow,
+      .actions {
+        justify-content: center;
+      }
+
+      .visual {
+        min-height: 490px;
+      }
+
+      .orb {
+        width: min(390px, 72vw);
+      }
+
+      .card-one {
+        left: 5%;
+      }
+
+      .card-two {
+        right: 5%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav,
+      .hero {
+        width: min(100% - 32px, 1180px);
+      }
+
+      .brand {
+        font-size: 20px;
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+      }
+
+      .nav-cta {
+        padding: 10px 13px;
+      }
+
+      h1 {
+        font-size: clamp(48px, 15vw, 64px);
+      }
+
+      .intro {
+        font-size: 16px;
+      }
+
+      .actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .visual {
+        min-height: 390px;
+      }
+
+      .orb {
+        width: 78vw;
+      }
+
+      .feature-card {
+        padding: 9px 11px 9px 9px;
+      }
+
+      .feature-card b {
+        font-size: 13px;
+      }
+
+      .feature-card span {
+        font-size: 11px;
+      }
+
+      .card-icon {
+        width: 36px;
+        height: 36px;
+      }
+
+      .card-one {
+        left: -2%;
+        top: 10%;
+      }
+
+      .card-two {
+        right: -2%;
+        bottom: 8%;
+      }
+
+      .status-pill {
+        right: 2%;
+        top: 5%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#" aria-label="Vodafone AI Services home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>vodafone</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#services">AI Services</a></li>
+        <li><a href="#insights">Insights</a></li>
+        <li><a class="nav-cta" href="#contact">Talk to us</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Vodafone AI Services</p>
+        <h1>Welcome to <em>the intelligent future.</em></h1>
+        <p class="intro">
+          Connected intelligence for every idea, team and industry.
+          Discover secure AI solutions designed to turn possibility into progress.
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href="#services">
+            Explore AI services
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="button button-secondary" href="#contact">Speak with an expert</a>
+        </div>
+      </div>
+
+      <div class="visual" aria-label="AI network illustration">
+        <div class="orb">
+          <div class="orbit"></div>
+          <div class="orb-core">AI</div>
+        </div>
+
+        <div class="status-pill"><span class="status-dot"></span> Systems ready</div>
+
+        <div class="feature-card card-one">
+          <div class="card-icon" aria-hidden="true">✦</div>
+          <div><b>Generative AI</b><span>Ideas into impact</span></div>
+        </div>
+
+        <div class="feature-card card-two">
+          <div class="card-icon" aria-hidden="true">⌁</div>
+          <div><b>Connected data</b><span>Everywhere, securely</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
